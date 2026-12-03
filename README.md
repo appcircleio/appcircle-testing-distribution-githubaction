@@ -1,8 +1,8 @@
 ## Appcircle Testing Distribution
 
-Appcircle Testing Distribution enables the binary distribution of Android (.apk,
-.aab) and iOS (.ipa) files, allowing teams to create test groups and share builds
-using enterprise authentication methods such as SSO and LDAP. Learn more about
+Appcircle Testing Distribution enables the distribution of Android (.apk) and
+iOS (.ipa) binaries, allowing teams to create test groups and share builds using
+enterprise authentication methods such as SSO and LDAP. Learn more about
 [Appcircle testing distribution](https://appcircle.io/testing-distribution?utm_source=github&utm_medium=plugin&utm_campaign=testing_distribution)
 
 Appcircle's Testing Distribution action enables developers to create test groups
@@ -22,9 +22,10 @@ enterprise-grade authentication methods.
 ## Benefits of Using Testing Distribution
 
 1. **Simplified Binary Distribution:**
-   - **Skip Traditional Stores:** Share .apk, .aab (Android) and .ipa (iOS) files
-     directly, avoiding the need to use App Store TestFlight or Google Play
-     Internal Testing.
+   - **Skip Traditional Stores:** Distribute Android (.apk) and iOS (.ipa)
+     binaries directly to testers, avoiding the need to use Apple's TestFlight
+     or Google Play Internal Testing. Android App Bundles (.aab) are for Google
+     Play submission only and cannot be shared with testers.
 2. **Streamlined Workflow:**
    - **Automated Processes:** Platforms like Appcircle automate the distribution
      process, saving time and reducing manual effort.
@@ -59,13 +60,16 @@ enterprise-grade authentication methods.
    - **Efficient Bug Fixes:** Early detection and fixing of bugs prevent costly
      fixes later in the development process.
 8. **Enhanced User Experience:**
+
    - **Better Quality Control:** Ensures that end users receive a more stable
      and polished product.
    - **Customer Satisfaction:** By delivering higher quality software, customer
      satisfaction and trust in the product increase.
 
-9. **Re-Sign and Auto-Resign:**
-   - **Update Without Rebuilding:** Re-sign iOS and Android binaries with updated signing identities, manually or automatically, and keep distributing without a new build.
+9. **Re-sign and Auto Re-sign:**
+   - **Update Without Rebuilding:** Re-sign iOS and Android binaries with
+     updated signing identities, manually or automatically, and keep
+     distributing without a new build.
 
 Overall, using testing distribution in mobile DevOps significantly enhances the
 efficiency, security, and effectiveness of the software development process,
@@ -79,13 +83,14 @@ leading to better products and faster delivery times.
 - Ubuntu-22.04
 
 Note: Both **Appcircle Cloud** and **self-hosted** Appcircle installations are
-supported. See [Self-Hosted Appcircle](#self-hosted-appcircle) below to configure
-custom endpoints.
+supported. See [Self-Hosted Appcircle](#self-hosted-appcircle) below to
+configure custom endpoints.
 
 ### Testing Distribution
 
-In order to share your builds with testers, you can create distribution profiles
-and assign testing groups to the distribution profiles.
+To share your builds with testers, you can create distribution profiles and
+assign testing groups to these profiles. To automatically share uploaded builds
+with testers, configure Auto Send in the distribution profile settings.
 
 ![Distribution Profile](images/distribution-start.png)
 
@@ -101,14 +106,19 @@ To generate a Personal API Token, follow these steps:
 
 ## How to use Appcircle Testing Distribution Action
 
-To share your builds with testers, you can create distribution profiles and
-assign testing groups to these profiles. Add the Appcircle Testing Distribution
-step to your workflow with the appropriate inputs.
+Add the Appcircle Testing Distribution step to your workflow with the
+appropriate inputs.
+
+Replace `<version>` with a release tag from the
+[Releases](https://github.com/appcircleio/appcircle-testing-distribution-githubaction/releases)
+page. A tag can be moved to another commit; to use an immutable reference, pin
+the full-length commit SHA of that release instead, for example
+`@<commit-sha> # <version>`.
 
 ```yaml
 - name: Publish App to Appcircle
   id: testing-distribution-appcircle
-  uses: appcircleio/appcircle-testing-distribution-githubaction
+  uses: appcircleio/appcircle-testing-distribution-githubaction@<version>
   with:
     personalAPIToken: ${{ secrets.AC_PROFILE_API_TOKEN }}
     profileName: ${{ secrets.AC_PROFILE_NAME }}
@@ -140,7 +150,7 @@ sub-organization instead of the root organization.
 
 ```yaml
 - name: Publish App to Appcircle
-  uses: appcircleio/appcircle-testing-distribution-githubaction
+  uses: appcircleio/appcircle-testing-distribution-githubaction@<version>
   with:
     personalAPIToken: ${{ secrets.AC_PROFILE_API_TOKEN }}
     subOrganizationName: YOUR_SUB_ORGANIZATION_NAME
@@ -153,21 +163,21 @@ sub-organization instead of the root organization.
 - `subOrganizationName`: Name of the sub-organization to distribute into.
   Optional; defaults to the root organization. The name must match exactly and
   the token must have access to that sub-organization, otherwise the action
-  fails instead of falling back to the root organization.
-  It works the same way against a self-hosted installation; combine it with the
-  `authEndpoint` and `apiEndpoint` inputs described below.
+  fails instead of falling back to the root organization. It works the same way
+  against a self-hosted installation; combine it with the `authEndpoint` and
+  `apiEndpoint` inputs described below.
 
 ### Self-Hosted Appcircle
 
 If you run a self-hosted Appcircle installation, point the action to your own
 servers with the optional `authEndpoint` and `apiEndpoint` inputs. When omitted,
 they default to the Appcircle cloud (`https://auth.appcircle.io` and
-`https://api.appcircle.io`), so existing cloud workflows keep working without any
-change.
+`https://api.appcircle.io`), so existing cloud workflows keep working without
+any change.
 
 ```yaml
 - name: Publish App to Appcircle
-  uses: appcircleio/appcircle-testing-distribution-githubaction
+  uses: appcircleio/appcircle-testing-distribution-githubaction@<version>
   with:
     personalAPIToken: ${{ secrets.AC_PROFILE_API_TOKEN }}
     profileName: ${{ secrets.AC_PROFILE_NAME }}
@@ -186,17 +196,17 @@ change.
   the step stops before it sends a request, so a self-hosted token never goes to
   the Appcircle cloud.
 
-> **Self-signed or private CA certificates:** If your self-hosted Appcircle server
-> uses a self-signed certificate (or one issued by a private/internal CA), requests
-> will fail certificate validation. The action does not disable TLS verification.
-> Trust the server's CA on the runner: set the `NODE_EXTRA_CA_CERTS` environment
-> variable to a PEM file containing the CA certificate, or add the CA to the system
-> certificate store.
+> **Self-signed or private CA certificates:** If your self-hosted Appcircle
+> server uses a self-signed certificate (or one issued by a private/internal
+> CA), requests will fail certificate validation. The action does not disable
+> TLS verification. Trust the server's CA on the runner: set the
+> `NODE_EXTRA_CA_CERTS` environment variable to a PEM file containing the CA
+> certificate, or add the CA to the system certificate store.
 
 ### Leveraging Environment Variables
 
 Utilize environment variables seamlessly by substituting the parameters with
-`${{ envs.VARIABLE_NAME }}` in your workflow inputs. The action automatically
+`${{ env.VARIABLE_NAME }}` in your workflow inputs. The action automatically
 retrieves values from the specified environment variables within your pipeline.
 
 **Ensure that this action is added after build steps have been completed.**
@@ -219,7 +229,7 @@ need support or more information, please
 
 - To create or learn more about Appcircle testing and distribution profiles,
   please refer to
-  [Creating or Selecting a Distribution Profile](https://docs.appcircle.io/distribute/create-or-select-a-distribution-profile?utm_source=github&utm_medium=plugin&utm_campaign=testing_distribution)
+  [Creating or Selecting a Distribution Profile](https://docs.appcircle.io/testing-distribution/create-or-select-a-distribution-profile?utm_source=github&utm_medium=plugin&utm_campaign=testing_distribution)
 
 - For the full action setup guide, see the
   [Appcircle Testing Distribution documentation](https://docs.appcircle.io/marketplace/github-marketplace/testing-distribution?utm_source=github&utm_medium=plugin&utm_campaign=testing_distribution)
