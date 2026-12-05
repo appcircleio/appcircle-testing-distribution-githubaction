@@ -24,8 +24,8 @@ enterprise-grade authentication methods.
 1. **Simplified Binary Distribution:**
    - **Skip Traditional Stores:** Distribute Android (.apk) and iOS (.ipa)
      binaries directly to testers, avoiding the need to use Apple's TestFlight
-     or Google Play Internal Testing. Android App Bundles (.aab) are for Google
-     Play submission only and cannot be shared with testers.
+     or Google Play Internal Testing. Android App Bundles (.aab) can be uploaded
+     for Google Play submission, but they cannot be shared with testers.
 2. **Streamlined Workflow:**
    - **Automated Processes:** Platforms like Appcircle automate the distribution
      process, saving time and reducing manual effort.
