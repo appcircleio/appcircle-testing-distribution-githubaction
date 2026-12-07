@@ -1,9 +1,8 @@
 name: 'Appcircle Testing Distribution'
 author: 'appcircleio'
 description:
-  "Appcircle Testing Distribution enables the binary distribution of Android
-  (.apk, .aab) and iOS (.ipa) files, allowing teams to create test groups and
-  share builds using enterprise authentication methods such as SSO and LDAP."
+  'Share iOS and Android builds with testers from your CI/CD pipeline. Mobile
+  beta testing without TestFlight.'
 
 branding:
   icon: 'activity'
@@ -17,13 +16,15 @@ inputs:
   authEndpoint:
     description:
       'Optional: Authentication endpoint URL for self-hosted Appcircle
-      installations. Defaults to the Appcircle cloud.'
+      installations. Defaults to the Appcircle cloud. Set both authEndpoint and
+      apiEndpoint for a self-hosted server, or leave both empty.'
     required: false
     default: 'https://auth.appcircle.io'
   apiEndpoint:
     description:
       'Optional: API endpoint URL for self-hosted Appcircle installations.
-      Defaults to the Appcircle cloud.'
+      Defaults to the Appcircle cloud. Set both authEndpoint and apiEndpoint for
+      a self-hosted server, or leave both empty.'
     required: false
     default: 'https://api.appcircle.io'
   subOrganizationName:
